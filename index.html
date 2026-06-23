@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anibal Ubieda | WAF Security Specialist</title>
+    <style>
+        /* Estilos Globales - Estética Hacking/Cyberpunk */
+        :root {
+            --bg-color: #050505;
+            --terminal-green: #00ff66;
+            --dark-green: #003311;
+            --vercel-black: #000000;
+            --text-gray: #a0a0a0;
+            --glow-shadow: 0 0 10px rgba(0, 255, 102, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: #ffffff;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Efecto CRT Scanline */
+        body::before {
+            content: " ";
+            display: block;
+            position: fixed;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            z-index: 99999;
+            opacity: 0.8;
+            pointer-events: none;
+            background-size: 100% 4px, 6px 100%;
+        }
+
+        /* Contenedor Principal */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Encabezado / Terminal Header */
+        header {
+            border: 1px solid var(--terminal-green);
+            padding: 20px;
+            margin-top: 20px;
+            background-color: rgba(0, 0, 0, 0.8);
+            box-shadow: var(--glow-shadow);
+            position: relative;
+        }
+
+        .terminal-header {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--terminal-green);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            color: var(--terminal-green);
+            font-size: 0.9rem;
+        }
+
+        .dots span {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 5px;
+        }
+        .dot-red { background-color: #ff5f56; }
+        .dot-yellow { background-color: #ffbd2e; }
+        .dot-green { background-color: #27c93f; }
+
+        h1 {
+            color: #ffffff;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        h1 span {
+            color: var(--terminal-green);
+            text-shadow: var(--glow-shadow);
+        }
+
+        .subtitle {
+            color: var(--text-gray);
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+
+        /* Sección de Consola / Estado del WAF */
+        .waf-status-box {
+            background-color: var(--vercel-black);
+            border: 1px dashed #ff3333;
+            padding: 15px;
+            margin: 20px 0;
+            color: #ff3333;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.8; }
+            50% { opacity: 1; border-color: #ff0000; box-shadow: 0 0 15px rgba(255, 0, 0, 0.4); }
+            100% { opacity: 0.8; }
+        }
+
+        /* Bloques de Contenido / Capacidades */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background: rgba(10, 10, 10, 0.9);
+            border: 1px solid #333;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            border-color: var(--terminal-green);
+            box-shadow: var(--glow-shadow);
+            transform: translateY(-2px);
+        }
+
+        .card h3 {
+            color: var(--terminal-green);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .card h3::before {
+            content: "> ";
+            margin-right: 8px;
+        }
+
+        .card ul {
+            list-style: none;
+            color: var(--text-gray);
+        }
+
+        .card ul li {
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        .card ul li strong {
+            color: #fff;
+        }
+
+        /* Sección Vercel Log Simulator */
+        .logs-section {
+            margin-top: 40px;
+            background: #000;
+            border: 1px solid var(--terminal-green);
+            padding: 20px;
+            font-size: 0.85rem;
+        }
+
+        .log-line {
+            margin-bottom: 5px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .log-success { color: var(--terminal-green); }
+        .log-warn { color: #ffbd2e; }
+        .log-block { color: #ff3333; font-weight: bold; }
+
+        /* Botón de Acción / CTA */
+        .cta-container {
+            text-align: center;
+            margin: 5px 0 40px 0;
+        }
+
+        .btn-terminal {
+            display: inline-block;
+            background: transparent;
+            color: var(--terminal-green);
+            border: 1px solid var(--terminal-green);
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--glow-shadow);
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .btn-terminal:hover {
+            background: var(--terminal-green);
+            color: var(--vercel-black);
+            box-shadow: 0 0 25px var(--terminal-green);
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            color: #555;
+            font-size: 0.8rem;
+            border-top: 1px solid #222;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <header>
+            <div class="terminal-header">
+                <div class="dots">
+                    <span class="dot-red"></span>
+                    <span class="dot-yellow"></span>
+                    <span class="dot-green"></span>
+                </div>
+                <div>SECURE_SHELL // VERCEL_WAF_CORE</div>
+            </div>
+            
+            <h1>Anibal Ubieda</h1>
+            <p class="subtitle">Especialista en Mitigación de Amenazas y Configuración Avanzada de Vercel WAF</p>
+            <p style="color: var(--text-gray);">Diseño, despliegue y optimización de reglas de seguridad perimetral para proteger aplicaciones serverless y edge contra vectores de ataque modernos.</p>
+        </header>
+
+        <div class="waf-status-box">
+            [ALERTA DE SISTEMA] Vercel WAF activo de forma global. Analizando tráfico en el Edge en tiempo real. Rate Limiting y reglas personalizadas mitigando cargas sospechosas.
+        </div>
+
+        <section class="grid">
+            
+            <div class="card">
+                <h3>Mitigación en el Edge</h3>
+                <ul>
+                    <li>• Bloqueo inteligente de vulnerabilidades del <strong>OWASP Top 10</strong>.</li>
+                    <li>• Filtrado avanzado de ataques <strong>SQLi</strong> y <strong>XSS</strong> antes de llegar a la infraestructura.</li>
+                    <li>• Reglas personalizadas basadas en geolocalización, IPs y User-Agents.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Control de Tráfico</h3>
+                <ul>
+                    <li>• Implementación de políticas agresivas de <strong>Rate Limiting</strong>.</li>
+                    <li>• Gestión de reglas basadas en reputación de IP y desafíos de desafío (JS/Captcha).</li>
+                    <li>• Configuración y análisis de <strong>Vercel Security Logs</strong>.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Optimización e Integración</h3>
+                <ul>
+                    <li>• Cero latencia: Reglas ejecutadas directamente en la red global Edge de Vercel.</li>
+                    <li>• Integración nativa con arquitecturas de Next.js.</li>
+                    <li>• Monitoreo y ajuste fino del WAF en modo bypass/bloqueo de producción.</li>
+                </ul>
+            </div>
+
+        </section>
+
+        <section class="logs-section">
+            <div class="terminal-header" style="border: none; margin-bottom: 10px; padding: 0;">
+                <div>LIVE_TRAFFIC_LOGS_SIMULATOR</div>
+            </div>
+            <div class="log-line class log-success">[INFO] 22:15:02 - 200 OK - GET /api/v1/user - IP: 190.204.XX.XX (Caracas, VE)</div>
+            <div class="log-line class log-warn">[WARN] 22:15:05 - 429 TOO MANY REQUESTS - POST /api/login - IP: 45.227.XX.XX</div>
+            <div class="log-line class log-block">[BLOCKED] 22:15:06 - 403 FORBIDDEN - Vercel-WAF-Rule: "SQL-Injection-Attempt" - Target: /products?id=1' OR '1'='1 - IP: 185.190.XX.XX</div>
+            <div class="log-line class log-success">[INFO] 22:15:10 - 200 OK - GET /_next/static/chunks/main.js - Edge Cache: HIT</div>
+            <div class="log-line class log-block">[BLOCKED] 22:15:12 - 403 FORBIDDEN - Vercel-WAF-Rule: "Rate-Limit-Exceeded" - Target: /api/auth/reset - IP: 91.241.XX.XX</div>
+        </section>
+
+        <div class="cta-container">
+            <a href="mailto:tu-correo@dominio.com" class="btn-terminal">Establecer Conexión Segura // Contactar</a>
+        </div>
+
+        <footer>
+            <p>© 2026 Anibal Ubieda. Todos los derechos reservados // Protegido por políticas estrictas de Edge Firewall.</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
